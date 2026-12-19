@@ -3,19 +3,18 @@ services:
     container_name: glances
     image: nicolargo/glances:latest-full
     healthcheck:
-     test: curl -f http://localhost:61208/ || exit 1
-    mem_limit: 1g
-    cpu_shares: 768
+      test: curl -f http://localhost:61208/ || exit 1
+    mem_limit: 512m
+    cpu_shares: 128
     security_opt:
       - no-new-privileges:true
     pid: host
     privileged: true
     network_mode: host
-    ports:
-      - 61208:61208
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /volume3/docker/glances/glances.conf:/etc/glances/glances.conf:ro
     environment:
-      GLANCES_OPT: "-w --enable-plugin smart"
+      GLANCES_OPT: "-w"   
       TZ: Europe/Minsk
     restart: unless-stopped

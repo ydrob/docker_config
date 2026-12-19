@@ -76,6 +76,7 @@ services:
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
+      - "auth.drob.pro:192.168.0.6" 
 
     environment:
       TZ: ${TZ:-UTC}
@@ -118,9 +119,11 @@ services:
       API_HOST: ${API_HOST:-}
 
     # Keep Docker's embedded DNS (127.0.0.11) for npg-network
-    # dns:
-    #   - 8.8.8.8
-    #   - 1.1.1.1
+    dns:
+       - 1.1.1.1      
+       - 8.8.8.8
+
+        
 
     ports:
       # API host port - MUST NOT conflict with NGINX_HTTP_PORT
